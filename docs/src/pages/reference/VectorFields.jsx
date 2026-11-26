@@ -59,11 +59,11 @@ ax3 = Axis3(fig[1, 1])
 
 @variables θ φ
 embedding(u, v) = [cos(v)*sin(u), sin(v)*sin(u), cos(u)]
-M = Manifold((θ, φ), embedding; ranges=(range(0.1, π-0.1, 20), range(0, 2π, 20)))
+M = Manifold((θ, φ), embedding; ranges=(range(0.1, π-0.1, 30), range(0, 2π, 30)))
 
 X = Tensor([sin(θ), cos(φ)])
 plot_vectors!(ax3, M, X,
-    spacing=2, normalize=true, lengthscale=0.15, colormap=:magma)`}
+    normalize=true, lengthscale=0.09, colormap=:magma)`}
                     img={vectorfield}
                 />
                 <CodeBlock lang="julia" inset={60}

@@ -34,7 +34,7 @@ function learn_visualization()
     end
     @ex begin
         X = Tensor([sin(θ), cos(φ)])
-        plot_vectors!(ax3, M, X, spacing=2, normalize=true)
+        plot_vectors!(ax3, M, X, normalize=true, lengthscale=0.09, colormap=:magma)
     end
     return fig
 end

@@ -68,7 +68,7 @@ img={scalarfield}
             </p>
             <CodeBlock lang="julia"
 code={`X = Tensor([sin(θ), cos(φ)])
-plot_vectors!(ax3, M, X, spacing=2, normalize=true)`}
+plot_vectors!(ax3, M, X, normalize=true, lengthscale=0.09, colormap=:magma)`}
 img={vectorfield}
             />
             <p className="learn-body">

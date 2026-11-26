@@ -158,10 +158,10 @@ PLOTS["torus_curvature"] = function ()
 end
 
 PLOTS["vectorfield"] = function ()
-    M = Manifold((θ, φ), sphere; ranges=(range(0.1, π - 0.1, 20), range(0, 2π, 20)))
+    M = Manifold((θ, φ), sphere; ranges=(range(0.1, π - 0.1, 30), range(0, 2π, 30)))
     fig, ax = scene3d()
     grey_surface(unit_sphere(), ax)
-    plot_vectors!(ax, M, Tensor([sin(θ), cos(φ)]), spacing=2, normalize=true, lengthscale=0.15, colormap=:magma)
+    plot_vectors!(ax, M, Tensor([sin(θ), cos(φ)]), normalize=true, lengthscale=0.09, colormap=:magma)
     return fig
 end
 
