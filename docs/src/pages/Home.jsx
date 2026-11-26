@@ -33,13 +33,11 @@ const CALCULATION = [
     {
         title: 'Index notation',
         body: 'Repeated indices are summed automatically, the way they would be on paper.',
-        code: `A = Tensor([2 -3; -4 -1], :co, :contra)
-B = Tensor([-1 1; 2 2], :co, :contra)
+        code: `A = Tensor([2 -3; -4 -1])
+B = Tensor([-1 1; 2 2])
 A[:i][:j] * B[:j][:k]`,
-        result: `(1, 1)-Tensor:
-[-6 -4; 2 -8]
-    (:contra, :co)
-    (:i,), (:k,)`,
+        result: `(1, 1)-Tensor T^i_k
+[-8 -4; 2 -6]`,
         link: 'Read about contraction',
         to: '/learn/tensor-algebra#contraction',
     },
@@ -50,10 +48,8 @@ A[:i][:j] * B[:j][:k]`,
 ∂ = PartialDerivative((u, v))
 X = Tensor([u * v, v^2 - 1])
 ∂[:i] * X[:j]`,
-        result: `(1, 1)-Tensor:
-Num[v u; 0 2v]
-    (:contra, :co)
-    (:j,), (:i,)`,
+        result: `(1, 1)-Tensor T^j_i
+Num[v u; 0 2v]`,
         link: 'Read about symbolic results',
         to: '/learn/symbolic',
     },
@@ -110,7 +106,7 @@ export default function Home() {
 
                 <div className={style.section}>
                     <div className={style.wrap}>
-                        <p className={style.sectionTitle}>From tensor algebra to curvature</p>
+                        <h2 className={style.sectionTitle}>From tensor algebra to curvature</h2>
                         <div className={style.scopeGrid}>
                             {SCOPE.map((s) => (
                                 <Link className={`${style.card} ${style.scopeCard}`} to={s.to} key={s.title}>
@@ -127,7 +123,7 @@ export default function Home() {
 
                 <div className={style.section}>
                     <div className={style.wrap}>
-                        <p className={style.sectionTitle}>Indices in, exact results out</p>
+                        <h2 className={style.sectionTitle}>Indices in, exact results out</h2>
                         <div className={style.calcGrid}>
                             {CALCULATION.map((c) => (
                                 <div className={`${style.card} ${style.calcCard}`} key={c.title}>
@@ -145,7 +141,7 @@ export default function Home() {
 
                 <div className={style.section}>
                     <div className={style.wrap}>
-                        <p className={style.sectionTitle}>See the geometry, not just the components</p>
+                        <h2 className={style.sectionTitle}>See the geometry, not just the components</h2>
                         <div className={style.visualGrid}>
                             {VISUALS.map((v) => (
                                 <Link className={style.card} to='/learn/visualization' key={v.title}>

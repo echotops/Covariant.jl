@@ -88,6 +88,14 @@ export const learnNav = [
                     { title: 'Parallel Transport', anchor: 'parallel-transport' },
                 ],
             },
+            {
+                heading: 'Physics',
+                path: '/learn/physics',
+                items: [
+                    { title: 'Pendulums', anchor: 'pendulums' },
+                    { title: 'General Relativity', anchor: 'general-relativity' },
+                ],
+            },
         ]
     },
 ];
@@ -237,6 +245,7 @@ export const referenceNav = [
                     { title: 'einstein', anchor: 'einstein' },
                     { title: 'gaussian_curvature', anchor: 'gaussian-curvature' },
                     { title: 'sectional_curvature', anchor: 'sectional-curvature' },
+                    { title: 'principal_curvatures', anchor: 'principal-curvatures' },
                 ],
             },
             {
@@ -273,6 +282,7 @@ export const referenceNav = [
                     { title: 'plot_surface!', anchor: 'plot-surface' },
                     { title: 'plot_path!', anchor: 'plot-path' },
                     { title: 'embedding_basis', anchor: 'embedding-basis' },
+                    { title: 'embed_revolution', anchor: 'embed-revolution' },
                 ],
             },
             {
@@ -280,6 +290,7 @@ export const referenceNav = [
                 path: '/reference/scalar-fields',
                 items: [
                     { title: 'plot_scalar!', anchor: 'plot-scalar' },
+                    { title: 'plot_contours!', anchor: 'plot-contours' },
                 ],
             },
             {
@@ -288,6 +299,25 @@ export const referenceNav = [
                 items: [
                     { title: 'plot_vectors! (field)', anchor: 'vectors' },
                     { title: 'plot_vectors! (positions)', anchor: 'vectors-positions' },
+                ],
+            },
+            {
+                heading: 'Covector Fields',
+                path: '/reference/covector-fields',
+                items: [
+                    { title: 'plot_covectors! (field)', anchor: 'covectors' },
+                    { title: 'plot_covectors! (positions)', anchor: 'covectors-positions' },
+                ],
+            },
+            {
+                heading: 'Advanced Plots',
+                path: '/reference/advanced-plots',
+                items: [
+                    { title: 'plot_indicatrix!', anchor: 'plot-indicatrix' },
+                    { title: 'plot_wavefronts!', anchor: 'plot-wavefronts' },
+                    { title: 'plot_curvature_lines!', anchor: 'plot-curvature-lines' },
+                    { title: 'plot_lightcones!', anchor: 'plot-lightcones' },
+                    { title: 'Animations', anchor: 'animations' },
                 ],
             },
         ]
@@ -301,6 +331,7 @@ export const referenceNav = [
                 items: [
                     { title: 'Trajectory', anchor: 'trajectory' },
                     { title: 'solve_geodesic', anchor: 'solve-geodesic' },
+                    { title: 'geodesic_fan', anchor: 'geodesic-fan' },
                 ],
             },
             {
@@ -359,7 +390,16 @@ export const refLinks = {
     'plot_path!': '/reference/surfaces-and-paths#plot-path',
     embedding_basis: '/reference/surfaces-and-paths#embedding-basis',
     'plot_scalar!': '/reference/scalar-fields#plot-scalar',
+    'plot_contours!': '/reference/scalar-fields#plot-contours',
     'plot_vectors!': '/reference/vector-fields#vectors',
+    'plot_covectors!': '/reference/covector-fields#covectors',
+    'plot_indicatrix!': '/reference/advanced-plots#plot-indicatrix',
+    'plot_wavefronts!': '/reference/advanced-plots#plot-wavefronts',
+    'plot_curvature_lines!': '/reference/advanced-plots#plot-curvature-lines',
+    'plot_lightcones!': '/reference/advanced-plots#plot-lightcones',
+    principal_curvatures: '/reference/curvature#principal-curvatures',
+    embed_revolution: '/reference/surfaces-and-paths#embed-revolution',
+    geodesic_fan: '/reference/geodesics#geodesic-fan',
 
     Trajectory: '/reference/geodesics#trajectory',
     solve_geodesic: '/reference/geodesics#solve-geodesic',

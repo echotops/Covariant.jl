@@ -8,7 +8,7 @@ import { refLinks } from '../../data/nav';
 export default function HodgeStar() {
     return (
         <>
-            <p className="learn-title">Hodge Star</p>
+            <h1 className="learn-title">Hodge Star</h1>
 
             <FunctionDocs
                 id="hodge-star"
@@ -19,7 +19,7 @@ export default function HodgeStar() {
                     ['A', 'Tensor', <>A purely covariant <Math>{'(0, p)'}</Math>-tensor representing a differential <Math>{'p'}</Math>-form.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`e = Basis([Tensor([1, 0]), Tensor([0, 1])])
 g = metric(e)

@@ -6,3 +6,4 @@ export { default as DifferentialForms } from './DifferentialForms';
 export { default as Symbolic } from './Symbolic';
 export { default as Visualization } from './Visualization';
 export { default as Solver } from './Solver';
+export { default as Physics } from './Physics';

@@ -8,7 +8,7 @@ import { refLinks } from '../../data/nav';
 export default function GeometricObjects() {
     return (
         <>
-            <p className="learn-title">Geometric Objects</p>
+            <h1 className="learn-title">Geometric Objects</h1>
 
             <TypeDocs
                 id="tensor"
@@ -20,7 +20,7 @@ export default function GeometricObjects() {
                     ['variance', 'NTuple{R, Symbol}', <>A tuple of length <Math>{'R'}</Math> where each entry is either <code>:contra</code> or <code>:co</code>, recording the variance of each index.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`v = Tensor([1, 2])         # (1, 0)-tensor — vector
 ω = Tensor([-3, 1]')       # (0, 1)-tensor — covector`}
@@ -55,7 +55,7 @@ T = Tensor([1 0; -1 3;;; 0 1; 2 0], :contra, :contra, :co)`}
                     ['variance', 'Tuple', <>The shared variance of every element, e.g. <code>(:contra,)</code> for a vector basis or <code>(:co,)</code> for a covector basis.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`e = Basis([
     Tensor([1, 0]),

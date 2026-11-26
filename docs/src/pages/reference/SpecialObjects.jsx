@@ -8,7 +8,7 @@ import { refLinks } from '../../data/nav';
 export default function SpecialObjects() {
     return (
         <>
-            <p className="learn-title">Special Objects</p>
+            <h1 className="learn-title">Special Objects</h1>
 
             <TypeDocs
                 id="kronecker-delta"
@@ -16,7 +16,7 @@ export default function SpecialObjects() {
                 code={`struct KroneckerDelta`}
                 description={<>The Kronecker delta <Math>{'\\delta^i_j'}</Math>, which returns <Math>{'1'}</Math> when its two indices are equal and <Math>{'0'}</Math> otherwise. Constructed with no arguments and contracted against tensors via symbolic indexing.</>}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`δ = KroneckerDelta()
 L = Tensor([1 2; 3 4])
@@ -51,7 +51,7 @@ Id[:i][:i]`}
                 code={`struct LeviCivita`}
                 description={<>The Levi-Civita symbol <Math>{'\\varepsilon_{i_1 i_2 \\cdots i_n}'}</Math>, a completely antisymmetric object that returns <Math>{'1'}</Math> for even permutations of its indices, <Math>{'-1'}</Math> for odd permutations, and <Math>{'0'}</Math> whenever any two indices are equal. Constructed with no arguments and contracted against tensors via symbolic indexing with any number of indices.</>}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`ε = LeviCivita()
 
@@ -86,7 +86,7 @@ v[:i] * v[:j] * ε[:i, :j]`}
                     ['metric', 'Tensor', <>The <Math>{'(0, 2)'}</Math>-metric tensor used to raise indices and compute the volume factor <Math>{'\\sqrt{|\\det g|}'}</Math>.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`e = Basis([Tensor([1, 0]), Tensor([0, 1])])
 g = metric(e)

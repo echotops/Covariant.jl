@@ -4,7 +4,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  margin: 20px 60px;
+  margin: 20px var(--page-pad);
 }
 
 .inset {
@@ -81,6 +81,12 @@
 .img {
   width: 35%;
   min-width: 250px;
+}
+
+.wide {
+  width: 70%;
+  min-width: 320px;
+  max-width: 100%;
 }
 
 .hide {

@@ -50,6 +50,8 @@ ricci_scalar() - Compute the Ricci Scalar
 einstein() - Compute the Einstein Tensor
 gaussian_curvature() - Compute the Gaussian curvature of a surface
 sectional_curvature() - Compute the sectional curvature of a plane
+principal_curvatures() - Compute the principal curvatures and directions of an embedded surface
+embed_revolution() - Build the embedding of a surface of revolution from its metric
 **Coordinate changes**
 transform() - Transform the components of a tensor or basis to a new chart
 **Embeddings**
@@ -61,11 +63,18 @@ lambdify() - Compile symbolic components into a fast numeric function
 **Solver** (requires DifferentialEquations)
 solve_geodesic() - Solve the geodesic equation on a manifold
 solve_parallel_transport() - Parallel transport a vector along a path
+geodesic_fan() - Solve the geodesics leaving a point in every direction
 **Visualization** (requires GLMakie)
 plot_surface!() - Plot an embedded surface
 plot_scalar!() - Plot a scalar field
+plot_contours!() - Plot the contour lines of a scalar field
 plot_vectors!() - Plot a vector field, or vectors along a trajectory
+plot_covectors!() - Plot a covector field as stacks of level lines, with no metric
 plot_path!() - Plot a path or trajectory
+plot_indicatrix!() - Plot the unit circles of the metric, which show how a chart distorts
+plot_lightcones!() - Plot the null directions of a 2D spacetime
+plot_curvature_lines!() - Plot the lines of principal curvature of a surface
+plot_wavefronts!() - Plot the wavefronts of a fan of geodesics
 
 # Examples
 Defining a tensor
@@ -134,7 +143,8 @@ export symmetrize, antisymmetrize, dual_basis
 # Geometry
 export metric, inverse_metric, christoffel, levicivita, lie
 export riemann, ricci, ricci_scalar, einstein
-export gaussian_curvature, sectional_curvature
+export gaussian_curvature, sectional_curvature, principal_curvatures
+export embed_revolution
 export minkowski
 export embedding_basis
 export transform
@@ -143,10 +153,11 @@ export transform
 export evaluate, lambdify
 
 # Visualization
-export plot_surface!, plot_scalar!, plot_vectors!, plot_path!
+export plot_surface!, plot_scalar!, plot_contours!, plot_vectors!, plot_covectors!, plot_path!
+export plot_indicatrix!, plot_lightcones!, plot_curvature_lines!, plot_wavefronts!
 
 # Solver
 export Trajectory
-export solve_geodesic, solve_parallel_transport
+export solve_geodesic, solve_parallel_transport, geodesic_fan
 
 end

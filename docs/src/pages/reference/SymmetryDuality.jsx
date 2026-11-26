@@ -8,7 +8,7 @@ import { refLinks } from '../../data/nav';
 export default function SymmetryDuality() {
     return (
         <>
-            <p className="learn-title">Symmetry & Duality</p>
+            <h1 className="learn-title">Symmetry & Duality</h1>
 
             <FunctionDocs
                 id="symmetrize"
@@ -20,7 +20,7 @@ export default function SymmetryDuality() {
                     ['indices...', 'Symbol', <>Two or more index labels to symmetrize over. All must be present in <code>A</code> and share the same variance.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`A = Tensor([2 1; -3 1], :contra, :contra)
 symmetrize(A[:i, :j], :i, :j)`}
@@ -52,7 +52,7 @@ symmetrize(L[:i][:j], :i, :j)`}
                     ['indices...', 'Symbol', <>Two or more index labels to antisymmetrize over. All must be present in <code>A</code> and share the same variance.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`A = Tensor([2 1; -3 1], :contra, :contra)
 antisymmetrize(A[:i, :j], :i, :j)`}
@@ -84,7 +84,7 @@ antisymmetrize(g[:i, :j], :i, :j)`}
                     ['basis', 'Basis', <>A vector <Math>{'(:contra,)'}</Math> or covector <Math>{'(:co,)'}</Math> basis. Higher-rank bases are not supported.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`e = Basis([Tensor([1, 0]), Tensor([0, 1])])
 ϵ = dual_basis(e)   # Dual of a vector basis is a covector basis`}

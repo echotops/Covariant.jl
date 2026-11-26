@@ -7,8 +7,8 @@ import { refLinks } from '../../data/nav';
 export default function Tensors() {
     return (
         <>
-            <p className="learn-title">Tensors</p>
-            <p className="learn-heading" id="initialization">Initialization</p>
+            <h1 className="learn-title">Tensors</h1>
+            <h2 className="learn-heading" id="initialization">Initialization</h2>
             <p className="learn-body">
                 To an engineer, a tensor is a multidimensional array of numbers, but to a physicist
                 or mathematician, a tensor is a geometric object that transforms in specific ways
@@ -42,7 +42,7 @@ code={`L = Tensor([4 -2; 1 1]) # A linear map
 g = Tensor([2 1; 1 2], :co, :co) # A bilinear form
 T = Tensor(reshape(1:8, 2, 2, 2), :contra, :contra, :co)`}
             />
-            <p className="learn-heading" id="tensor-type">Tensor Type</p>
+            <h2 className="learn-heading" id="tensor-type">Tensor Type</h2>
             <p className="learn-body">
                 The <Ref to={refLinks.Tensor}>Tensor</Ref> type contains a data and a variance field.
                 <code>Tensor.data</code> is an <code>Array</code> that holds the tensor components,
@@ -56,7 +56,7 @@ code={`L = Tensor([4 -2; 1 1])`}
 result={`(1, 1)-Tensor
 [4 -2; 1 1]`}
             />
-            <p className="learn-heading" id="indexing-conventions">Indexing Conventions</p>
+            <h2 className="learn-heading" id="indexing-conventions">Indexing Conventions</h2>
             <p className="learn-body">
                 For most operations, and to recover the data within a tensor, the tensor needs to
                 be indexed. Mathematical convention is that contravariant indices are written as

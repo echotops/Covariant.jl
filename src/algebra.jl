@@ -539,14 +539,12 @@ julia> tr(A)
 """
 function LinearAlgebra.tr(A::Tensor)
     check_endomorphism(A, "tr")
-    return tidy(sum(A.data[i, i] for i in axes(A.data, 1)))
+    return sum(A.data[i, i] for i in axes(A.data, 1))
 end
 
 """
 Computes the determinant of a (1, 1)-tensor, the volume scaling of the linear map it defines
-
-Like the trace, the determinant of an endomorphism is invariant under a change of basis, so it needs no
-metric or volume form. Integer entries give an exact result.
+Integer entries give an exact result.
 
 # Examples
 ```
@@ -557,7 +555,7 @@ julia> det(A)
 """
 function LinearAlgebra.det(A::Tensor)
     check_endomorphism(A, "det")
-    return tidy(exact_det(A.data))
+    return exact_det(A.data)
 end
 
 """
@@ -571,7 +569,7 @@ p is 1.
 julia> ω = Tensor([0 1; -1 0], :co, :co)
 julia> X = Tensor([2, 3])
 julia> interior(X, ω)
-(0, 1)-Tensor
+(0, 1)-Tensor _•
 [-3, 2]
 ```
 """
@@ -591,4 +589,3 @@ function interior(X::Tensor, ω::Tensor)
     contracted = sum(X.data[i] * selectdim(ω.data, 1, i) for i in eachindex(X.data))
     return Tensor(Array(contracted), ω.variance[2:end])
 end
-

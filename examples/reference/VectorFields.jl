@@ -69,7 +69,7 @@ function ref_vector_fields_vectors_positions()
         times = range(0.0, 5.0, 20)
         trajectory = solve_geodesic(M, x0, v0, times)
         plot_vectors!(ax3, M, trajectory,
-            normalize=true, lengthscale=0.1, colormap=:viridis)
+            normalize=true, lengthscale=0.25, colormap=:viridis)
     end
     return fig
 end

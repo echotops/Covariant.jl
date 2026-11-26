@@ -35,5 +35,22 @@ function ref_parallel_transport_solve_parallel_transport()
         geodesic = solve_geodesic(M, [π/2, π/6], [0.5, -0.5], range(0.0, 5.0, 50))
         transported = solve_parallel_transport(M, geodesic, [1.0, 0.0], range(0.0, 5.0, 50))
     end
+    @ex begin
+        # Around a latitude circle, the vector returns rotated: the holonomy of the loop
+        loop(t) = [π/4, t]
+        trajectory = solve_parallel_transport(M, loop, [1.0, 0.0], range(0.0, 2π, 200);
+            abstol=1e-9, reltol=1e-9)
+
+        plot_path!(ax3, M, trajectory)
+        plot_vectors!(ax3, M, trajectory, spacing=16, lengthscale=0.25, colormap=:ice)
+    end
+    @ex result begin
+        # The angle it turns through, in the orthonormal frame (w^θ, sin θ w^φ)
+        w0, w1 = trajectory.vectors[1], trajectory.vectors[end]
+        angle(w) = atan(sin(π/4) * w[2], w[1])
+        angle(w1) - angle(w0)
+        # Docs output:
+        #   1.8403023690221156
+    end
     return fig
 end

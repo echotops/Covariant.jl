@@ -6,6 +6,7 @@ import github from '../../assets/github.svg'
 const NAV_ITEMS = [
     { label: 'Learn', to: '/learn/getting-started' },
     { label: 'Reference', to: '/reference/geometric-objects' },
+    { label: 'Gallery', to: '/gallery' },
 ];
 
 export default function Topbar() {
@@ -38,10 +39,15 @@ export default function Topbar() {
             </nav>
             <button
                 className={style.search}
+                data-search-trigger
                 onClick={() => window.dispatchEvent(new CustomEvent('open-search'))}
                 aria-label="Search"
             >
-                <p>Search</p>
+                <svg className={style.searchIcon} width="15" height="15" viewBox="0 0 18 18" fill="none">
+                    <circle cx="7.5" cy="7.5" r="5.25" stroke="currentColor" strokeWidth="1.6" />
+                    <path d="M11.5 11.5L16 16" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                </svg>
+                <p>Search the docs...</p>
                 <span className={style.searchKbd}>⌘K</span>
             </button>
             <div className={style.vbar}></div>
@@ -50,6 +56,7 @@ export default function Topbar() {
             </a>
             <button
                 className={`${style.menuToggle} ${open ? style.open : ''}`}
+                data-search-origin
                 onClick={() => setOpen((o) => !o)}
                 aria-label="Toggle menu"
                 aria-expanded={open}
@@ -61,7 +68,10 @@ export default function Topbar() {
             <nav className={`${style.mobileMenu} ${open ? style.show : ''}`}>
                 <button
                     className={style.mobileNavitem}
-                    onClick={() => window.dispatchEvent(new CustomEvent('open-search'))}
+                    onClick={() => {
+                        setOpen(false);
+                        window.dispatchEvent(new CustomEvent('open-search'));
+                    }}
                 >
                     Search
                 </button>

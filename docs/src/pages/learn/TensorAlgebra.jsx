@@ -7,8 +7,8 @@ import { refLinks } from '../../data/nav';
 export default function TensorAlgebra() {
     return (
         <>
-            <p className="learn-title">Tensor Algebra</p>
-            <p className="learn-heading" id="addition">Addition</p>
+            <h1 className="learn-title">Tensor Algebra</h1>
+            <h2 className="learn-heading" id="addition">Addition</h2>
             <p className="learn-body">
                 Tensor addition and subtraction are performed element-wise. The tensors must have
                 identical variances
@@ -30,7 +30,7 @@ L[:i, :j] - M[:i, :j]`}
 result={`(2, 0)-Tensor T^ij
 [4 -2; 6 0]`}
             />
-            <p className="learn-heading" id="scaling">Scaling</p>
+            <h2 className="learn-heading" id="scaling">Scaling</h2>
             <p className="learn-body">
                 Scaling is also performed element-wise, and returns an <code>IndexedTensor</code>
             </p>
@@ -40,7 +40,7 @@ code={`g = Tensor([2 -1; 0 2], :co, :co)
 result={`(0, 2)-Tensor T_ij
 [4 -2; 0 4]`}
             />
-            <p className="learn-heading" id="contraction">Contraction</p>
+            <h2 className="learn-heading" id="contraction">Contraction</h2>
             <p className="learn-body">
                 Contraction takes a linear combination along a pair of contravariant and covariant
                 indices — this is the single operation behind the dot product, matrix-vector and
@@ -74,7 +74,7 @@ result={`1`}
                 Contraction with two indices of the same variance requires the metric, which itself
                 requires a basis and inner product, topics on the next page
             </p>
-            <p className="learn-heading" id="symmetrization">Symmetrization</p>
+            <h2 className="learn-heading" id="symmetrization">Symmetrization</h2>
             <p className="learn-body">
                 For symmetrization, Covariant provides <Ref to={refLinks.symmetrize}>symmetrize</Ref>, which symmetrizes
                 a tensor along the specified indices, all of the same variance. Mathematically, the
@@ -100,7 +100,7 @@ antisymmetrize(A[:i, :j], :i, :j)`}
 result={`(2, 0)-Tensor
 [0 2; -2 0]`}
             />
-            <p className="learn-heading" id="tensor-product">Tensor Product</p>
+            <h2 className="learn-heading" id="tensor-product">Tensor Product</h2>
             <p className="learn-body">
                 Tensor product doesn't have a real linear algebra equivalent for general tensors —
                 the closest is the outer product <Math>{'vw^T'}</Math>, which turns two vectors into
@@ -123,7 +123,7 @@ L ⊗ α ⊗ v`}
 result={`(3, 1)-Tensor
 [24 32; -12 -16;;; 36 48; -18 -24;;;; -12 -16; 6 8;;; -18 -24; 9 12]`}
             />
-            <p className="learn-heading" id="basis-and-duality">Basis and Duality</p>
+            <h2 className="learn-heading" id="basis-and-duality">Basis and Duality</h2>
             <p className="learn-body">
                 A basis, in the usual linear algebra sense, is an ordered set of linearly
                 independent vectors that every other vector can be written as a combination

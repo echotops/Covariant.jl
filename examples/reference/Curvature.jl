@@ -135,3 +135,32 @@ function ref_curvature_sectional_curvature()
         #   1
     end
 end
+
+"""
+Examples from the docs page reference/Curvature #principal-curvatures
+"""
+function ref_curvature_principal_curvatures()
+    @ex result begin
+        # On the outside of a torus, the curvatures are 1/3 around the ring and 1 around the tube
+        @variables θ φ
+        torus(a, b) = [(2 + cos(a))*cos(b), (2 + cos(a))*sin(b), sin(a)]
+        T = Manifold((θ, φ), torus)
+        principal_curvatures(T, [0.0, 0.0])
+        # Docs output:
+        #   (curvatures = (0.3333333333333333, 1.0), directions = ([0.0, 0.3333333333333333], [1.0, 0.0]))
+    end
+    @ex result begin
+        # Their product is the Gaussian curvature
+        prod(principal_curvatures(T, [0.7, 1.1]).curvatures)
+        # Docs output:
+        #   0.2766314080427443
+    end
+    @ex result begin
+        # Every point of a sphere is an umbilic, so both curvatures are equal. Their sign is
+        # negative because the normal, the cross product of the two coordinate vectors, points inward
+        sphere(a, b) = [cos(b)*sin(a), sin(b)*sin(a), cos(a)]
+        round.(principal_curvatures(Manifold((θ, φ), sphere), [1.0, 0.5]).curvatures, digits=6)
+        # Docs output:
+        #   (-1.0, -1.0)
+    end
+end

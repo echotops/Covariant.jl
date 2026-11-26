@@ -5,8 +5,8 @@ import Math from '../../components/Math/Math';
 export default function DifferentialForms() {
     return (
         <>
-            <p className="learn-title">Differential Forms</p>
-            <p className="learn-heading" id="wedge-product">Wedge Product</p>
+            <h1 className="learn-title">Differential Forms</h1>
+            <h2 className="learn-heading" id="wedge-product">Wedge Product</h2>
             <p className="learn-body">
                 You've already seen an antisymmetric tensor in linear algebra without the name:
                 the 2×2 determinant is an antisymmetric bilinear form, computing the signed area
@@ -34,7 +34,7 @@ code={`α ∧ α`}
 result={`(0, 2)-Tensor
 [0 0; 0 0]`}
             />
-            <p className="learn-heading" id="exterior-derivative">Exterior Derivative</p>
+            <h2 className="learn-heading" id="exterior-derivative">Exterior Derivative</h2>
             <p className="learn-body">
                 If you've taken vector calculus, the exterior derivative is the operation that
                 unifies the gradient, curl, and divergence into one: it takes a k-form to a
@@ -51,7 +51,7 @@ d[:i] * α[:j]`}
 result={`(0, 2)-Tensor
 Num[0 u^2; -(u^2) 0]`}
             />
-            <p className="learn-heading" id="hodge-star">Hodge Star</p>
+            <h2 className="learn-heading" id="hodge-star">Hodge Star</h2>
             <p className="learn-body">
                 The Hodge star is an isomorphism that maps between k-forms and n-k-forms, where
                 n is the dimension of the underlying space, and requires the definition of a metric.

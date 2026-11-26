@@ -5,18 +5,19 @@ import { refLinks } from '../../data/nav';
 import geodesic from '../../assets/learn/geodesic.png';
 import ptpath from '../../assets/learn/ptpath.png';
 import ptvector from '../../assets/learn/ptvector.png';
+import geodesic_fan from '../../assets/learn/geodesic_fan.png';
 
 export default function Solver() {
     return (
         <>
-            <p className="learn-title">Solver</p>
+            <h1 className="learn-title">Solver</h1>
             <p className="learn-body">
                 The examples below continue from the <code>embedding</code>, coordinates,
                 <code>M</code> manifold, and <code>ax3</code> axis set up on the Visualization page, solving
                 differential equations along the manifold they define and plotting the results
                 onto the same figure
             </p>
-            <p className="learn-heading" id="geodesics">Geodesics</p>
+            <h2 className="learn-heading" id="geodesics">Geodesics</h2>
             <p className="learn-body">
                 A geodesic is the straightest path available on a curved manifold, the generalization
                 of a straight line to a space where "straight" depends on position. Where the
@@ -34,7 +35,29 @@ trajectory = solve_geodesic(M, x0, v0, times)
 plot_path!(ax3, M, trajectory)`}
 img={geodesic}
             />
-            <p className="learn-heading" id="parallel-transport">Parallel Transport</p>
+            <p className="learn-body">
+                Curvature shows in how geodesics leaving a point spread. On a sphere they bend back together and
+                meet again at the antipode, while on a saddle they spread apart
+            </p>
+            <CodeBlock lang="julia"
+code={`@variables u v
+x0 = [π/2, 0.0]
+for α in range(-1.2, 1.2, 9)
+    trajectory = solve_geodesic(M, x0, [cos(α), sin(α)], range(0.0, π, 120))
+    plot_path!(ax3, M, trajectory)
+end
+
+saddle(a, b) = [a, b, (a^2 - b^2)/2]
+G = Manifold((u, v), saddle; ranges=(range(-1.6, 1.6, 60), range(-1.6, 1.6, 60)))
+ax4 = Axis3(fig[1, 2])
+plot_surface!(ax4, G)
+for α in range(-1.2, 1.2, 9)
+    trajectory = solve_geodesic(G, [0.0, 0.0], [cos(α), sin(α)], range(0.0, 1.4, 120))
+    plot_path!(ax4, G, trajectory)
+end`}
+img={geodesic_fan} wide
+            />
+            <h2 className="learn-heading" id="parallel-transport">Parallel Transport</h2>
             <p className="learn-body">
                 Parallel transport carries a vector along a path while changing it as little as the
                 geometry allows, using the covariant derivative to correct for the basis curving
@@ -76,7 +99,7 @@ img={ptpath}
                 solver keywords like <code>abstol</code> and <code>reltol</code> — see the
                 <Ref to="/reference/parallel-transport">Reference</Ref> for the full list.
             </p>
-            <PageNav prev="Visualization" />
+            <PageNav prev="Visualization" next="Physics" />
         </>
     );
 }

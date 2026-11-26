@@ -8,7 +8,7 @@ import { refLinks } from '../../data/nav';
 export default function TensorOperations() {
     return (
         <>
-            <p className="learn-title">Tensor Operations</p>
+            <h1 className="learn-title">Tensor Operations</h1>
 
             <FunctionDocs
                 id="tensor-product"
@@ -21,7 +21,7 @@ export default function TensorOperations() {
                     ['B', 'Tensor | Basis', <>The right operand. Must be the same type as <code>A</code>.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`v = Tensor([1, 2])
 w = Tensor([3, 5]')
@@ -60,7 +60,7 @@ e ⊗ ε`}
                     ['B', 'Tensor', <>A purely covariant <Math>{'(0, q)'}</Math>-tensor representing a differential <Math>{'q'}</Math>-form, of the same dimension as <code>A</code>.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`α = Tensor([1, -2]')
 β = Tensor([3, 1]')
@@ -92,7 +92,7 @@ e ⊗ ε`}
                     ['B', 'Tensor', <>A <Math>{'(1, 0)'}</Math>-tensor of the same dimension as <code>A</code>.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`v = Tensor([1, 2])
 w = Tensor([3, -1])
@@ -128,7 +128,7 @@ v ⋅ ω`}
                     ['A', 'Tensor', <>A square <Math>{'(1, 1)'}</Math>-tensor.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`A = Tensor([2 -3; 4 -1])
 tr(A)`}
@@ -150,7 +150,7 @@ tr(Tensor([2 -3; 4 -1], :co, :co))`}
                     ['A', 'Tensor', <>A square <Math>{'(1, 1)'}</Math>-tensor.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`A = Tensor([2 -3; 4 -1])
 det(A)`}
@@ -175,7 +175,7 @@ simplify(det(R))`}
                     ['ω', 'Tensor', <>A differential form, a tensor with only covariant indices, of the same dimension as <code>X</code>.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`X = Tensor([2, 3])
 interior(X, Tensor([5, 7]'))`}

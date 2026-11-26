@@ -7,7 +7,7 @@ import { refLinks } from '../../data/nav';
 export default function Constructors() {
     return (
         <>
-            <p className="learn-title">Constructors</p>
+            <h1 className="learn-title">Constructors</h1>
 
             <FunctionDocs
                 id="tensor"
@@ -20,7 +20,7 @@ Tensor(data, variance...)`}
                     ['variance', 'Symbol...', <>One <code>:contra</code> or <code>:co</code> for each index. May be left out for a vector, an adjoint, or a matrix.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`Tensor([1, 3])         # (1, 0)-tensor — vector
 Tensor([2, -5]')       # (0, 1)-tensor — covector`}
@@ -59,7 +59,7 @@ Tensor(reshape(1:8, 2, 2, 2))`}
                     ['elements', 'Array{Tensor}', <>An ordered array of <code>Tensor</code>s, all sharing the same variance, that form the basis.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`# Standard Cartesian basis
 e = Basis([

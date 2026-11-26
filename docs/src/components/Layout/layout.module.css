@@ -2,15 +2,53 @@
   position: absolute;
   top: var(--navbar-h);
   right: 0;
-  left: 265px;
+  left: var(--drawer-w);
+  transition: left var(--drawer-ms) var(--drawer-ease);
 }
 
+/* The tab always exists and slides in from the left edge when the sidebar collapses, and out when it returns */
 .sidebarTab {
-  display: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  top: 50%;
+  left: 0;
+  width: 24px; height: 64px;
+  z-index: 160;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: var(--bg-l);
+  border: 1px solid var(--border);
+  border-left: none;
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  cursor: pointer;
+  transform: translate(-100%, -50%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform var(--drawer-ms) var(--drawer-ease), opacity var(--drawer-ms) var(--drawer-ease),
+    visibility 0s linear var(--drawer-ms), background-color 0.2s ease, width 0.2s ease;
+}
+
+.chevron {
+  color: var(--pri);
+  font-size: 18px;
+  line-height: 1;
+  transition: transform var(--drawer-ms) var(--drawer-ease);
 }
 
 .backdrop {
-  display: none;
+  position: fixed;
+  top: var(--navbar-h);
+  left: 0; right: 0; bottom: 0;
+  z-index: 120;
+  background-color: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--drawer-ms) var(--drawer-ease), visibility 0s linear var(--drawer-ms);
 }
 
 @media (max-width: 960px) {
@@ -19,23 +57,12 @@
   }
 
   .sidebarTab {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: fixed;
-    top: 50%;
-    left: 0;
-    width: 24px; height: 64px;
-    z-index: 160;
-    padding: 0;
-    box-sizing: border-box;
-    background-color: var(--bg-l);
-    border: 1px solid var(--border);
-    border-left: none;
-    border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
-    cursor: pointer;
-    transform: translateY(-50%);
-    transition: left 0.2s ease, width 0.2s ease, background-color 0.2s ease;
+    transform: translate(0, -50%);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: transform var(--drawer-ms) var(--drawer-ease), opacity var(--drawer-ms) var(--drawer-ease),
+      visibility 0s, background-color 0.2s ease, width 0.2s ease;
   }
 
   .sidebarTab:hover {
@@ -43,15 +70,9 @@
     width: 30px;
   }
 
+  /* The tab rides the sidebar's edge as it slides */
   .sidebarTab.open {
-    left: 280px;
-  }
-
-  .chevron {
-    color: var(--pri);
-    font-size: 18px;
-    line-height: 1;
-    transition: transform 0.2s ease;
+    transform: translate(var(--drawer-w), -50%);
   }
 
   .sidebarTab.open .chevron {
@@ -59,11 +80,9 @@
   }
 
   .backdrop.show {
-    display: block;
-    position: fixed;
-    top: var(--navbar-h);
-    left: 0; right: 0; bottom: 0;
-    z-index: 120;
-    background-color: rgba(0, 0, 0, 0.4);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity var(--drawer-ms) var(--drawer-ease), visibility 0s;
   }
 }

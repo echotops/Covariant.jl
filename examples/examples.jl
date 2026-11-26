@@ -3,14 +3,17 @@ include(joinpath(@__DIR__, "helpers.jl"))
 include(joinpath(@__DIR__, "learn", "DifferentialForms.jl"))
 include(joinpath(@__DIR__, "learn", "DifferentialGeometry.jl"))
 include(joinpath(@__DIR__, "learn", "GettingStarted.jl"))
+include(joinpath(@__DIR__, "learn", "Physics.jl"))
 include(joinpath(@__DIR__, "learn", "Solver.jl"))
 include(joinpath(@__DIR__, "learn", "Symbolic.jl"))
 include(joinpath(@__DIR__, "learn", "TensorAlgebra.jl"))
 include(joinpath(@__DIR__, "learn", "Tensors.jl"))
 include(joinpath(@__DIR__, "learn", "Visualization.jl"))
 
+include(joinpath(@__DIR__, "reference", "AdvancedPlots.jl"))
 include(joinpath(@__DIR__, "reference", "Constructors.jl"))
 include(joinpath(@__DIR__, "reference", "CoordinateChanges.jl"))
+include(joinpath(@__DIR__, "reference", "CovectorFields.jl"))
 include(joinpath(@__DIR__, "reference", "Curvature.jl"))
 include(joinpath(@__DIR__, "reference", "Derivatives.jl"))
 include(joinpath(@__DIR__, "reference", "DifferentialOperators.jl"))
@@ -36,6 +39,7 @@ const EXAMPLES_LEARN = [
     learn_differential_forms,
     learn_differential_geometry,
     learn_getting_started,
+    learn_physics,
     learn_solver,
     learn_symbolic,
     learn_tensor_algebra,
@@ -73,22 +77,31 @@ end
 Internal. The list of ref example functions
 """
 const EXAMPLES_REF = [
+    ref_advanced_plots_plot_indicatrix,
+    ref_advanced_plots_plot_wavefronts,
+    ref_advanced_plots_plot_curvature_lines,
+    ref_advanced_plots_plot_lightcones,
     ref_constructors_tensor,
     ref_constructors_basis,
     ref_coordinate_changes_transform,
     ref_coordinate_changes_transform_basis,
+    ref_coordinate_changes,
+    ref_covector_fields_covectors,
+    ref_covector_fields_covectors_positions,
     ref_curvature_riemann,
     ref_curvature_ricci,
     ref_curvature_ricci_scalar,
     ref_curvature_einstein,
     ref_curvature_gaussian_curvature,
     ref_curvature_sectional_curvature,
+    ref_curvature_principal_curvatures,
     ref_derivatives_partial_differentiation,
     ref_derivatives_covariant_differentiation,
     ref_derivatives_exterior_differentiation,
     ref_differential_operators,
     ref_geodesics_trajectory,
     ref_geodesics_solve_geodesic,
+    ref_geodesics_geodesic_fan,
     ref_geometric_objects,
     ref_hodge_star_hodge_star,
     ref_indexed_arithmetic_addition,
@@ -115,6 +128,7 @@ const EXAMPLES_REF = [
     ref_metric_connections_lie,
     ref_parallel_transport_solve_parallel_transport,
     ref_scalar_fields_plot_scalar,
+    ref_scalar_fields_plot_contours,
     ref_simplify_evaluate_simplify,
     ref_simplify_evaluate_substitute,
     ref_simplify_evaluate_evaluate,
@@ -122,6 +136,7 @@ const EXAMPLES_REF = [
     ref_surfaces_paths_plot_surface,
     ref_surfaces_paths_plot_path,
     ref_surfaces_paths_embedding_basis,
+    ref_surfaces_paths_embed_revolution,
     ref_symmetry_duality_symmetrize,
     ref_symmetry_duality_antisymmetrize,
     ref_symmetry_duality_dual_basis,

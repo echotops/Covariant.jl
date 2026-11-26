@@ -5,27 +5,37 @@ p {
 .sidebar {
     position: fixed;
     top: var(--navbar-h); bottom: 0;
+    left: 0;
+    z-index: 150;
+    width: var(--drawer-w);
     padding-top: 15px;
     padding-left: 30px; padding-right: 15px;
     box-sizing: border-box;
     border-right: 1px solid var(--border);
+    background-color: var(--bg);
+    box-shadow: 12px 0 24px rgba(0, 0, 0, 0);
     overflow-y: scroll;
     scrollbar-width: thin;
+    will-change: transform;
+    transition: transform var(--drawer-ms) var(--drawer-ease), box-shadow var(--drawer-ms) var(--drawer-ease);
 }
 
+/* Narrow: the sidebar slides off to the side and the tab pulls it back out. The transition above is on the
+   base rule, so it plays whichever way the window crosses the breakpoint. */
 @media (max-width: 960px) {
     .sidebar {
-        left: 0;
-        z-index: 150;
-        width: 280px;
-        background-color: var(--bg);
-        box-shadow: 12px 0 24px rgba(0, 0, 0, 0.16);
         transform: translateX(-100%);
-        transition: transform 0.2s ease;
+        box-shadow: 12px 0 24px rgba(0, 0, 0, 0.16);
+        visibility: hidden;
+        transition: transform var(--drawer-ms) var(--drawer-ease), box-shadow var(--drawer-ms) var(--drawer-ease),
+            visibility 0s linear var(--drawer-ms);
     }
 
     .sidebar.open {
         transform: translateX(0);
+        visibility: visible;
+        transition: transform var(--drawer-ms) var(--drawer-ease), box-shadow var(--drawer-ms) var(--drawer-ease),
+            visibility 0s;
     }
 }
 

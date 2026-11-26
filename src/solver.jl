@@ -50,3 +50,17 @@ velocities, and the transported vectors.
 function solve_parallel_transport(args...; kwargs...)
     error("Load DifferentialEquations before using solve_parallel_transport")
 end
+
+"""
+Solve the geodesics that leave a point in every direction at unit speed
+
+geodesic_fan(M, x0, times; directions=64, angles=nothing, kwargs...)
+
+Returns a vector of Trajectory, one per direction. The directions are evenly spaced by angle, as measured in
+the metric at x0, or given with `angles`. Their velocities have length 1, so the point reached at time t is at
+distance t along the geodesic. Use plot_wavefronts! to draw the fan. Other keyword arguments go to
+solve_geodesic.
+"""
+function geodesic_fan(args...; kwargs...)
+    error("Load DifferentialEquations before using geodesic_fan")
+end

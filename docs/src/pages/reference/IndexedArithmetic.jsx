@@ -6,7 +6,7 @@ import Math from '../../components/Math/Math';
 export default function IndexedArithmetic() {
     return (
         <>
-            <p className="learn-title">Indexed Arithmetic</p>
+            <h1 className="learn-title">Indexed Arithmetic</h1>
             <p className="learn-body">
                 Most arithmetic in Covariant operates on <code>IndexedTensor</code>s rather than
                 raw <code>Tensor</code>s. This ensures that index labels are tracked through every
@@ -23,7 +23,7 @@ export default function IndexedArithmetic() {
                     ['B', 'IndexedTensor', <>The right operand. Must carry the same contravariant and covariant index labels as <code>A</code>.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`v = Tensor([1, 2])
 w = Tensor([-3, 1])
@@ -55,7 +55,7 @@ A[:i, :j] + B[:i, :k]`}
                     ['B', 'IndexedTensor', <>The right operand. Must carry the same contravariant and covariant index labels as <code>A</code>.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`v = Tensor([1, 2])
 w = Tensor([-3, 1])
@@ -83,7 +83,7 @@ Base.:*(A::IndexedTensor, s::Number)`}
                     ['A', 'IndexedTensor', <>The indexed tensor to scale.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`g = Tensor([2 -1; 0 2], :co, :co)
 2 * g[:i, :j]`}
@@ -108,7 +108,7 @@ v[:i] * -1`}
                     ['s', 'Number', <>The scalar to divide by.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`A = Tensor([1 2; 3 -1])
 A[:i][:j] / 2`}
@@ -128,7 +128,7 @@ Base.:*(δ::IndexedKroneckerDelta, A::IndexedTensor)`}
                     ['δ', 'IndexedKroneckerDelta', <>The indexed Kronecker delta, produced by <code>KroneckerDelta()[:i, :j]</code>. Must share at least one index label with <code>A</code>.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`δ = KroneckerDelta()
 L = Tensor([1 2; 3 -1])
@@ -154,7 +154,7 @@ Base.:*(ε::IndexedLeviCivita, A::IndexedTensor)`}
                     ['ε', 'IndexedLeviCivita', <>The indexed Levi-Civita symbol, produced by <code>LeviCivita()[:i, :j, ...]</code>. Must share at least one index label with <code>A</code>.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`ε = LeviCivita()
 
@@ -184,7 +184,7 @@ a[:i] * b[:j] * ε[:i, :j, :k]`}
                     ['B', 'IndexedTensor', <>The right operand. Any index label that appears as contravariant in one operand and covariant in the other is contracted over.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`# Covector acting on a vector — full contraction returns a scalar
 v = Tensor([2, -1])

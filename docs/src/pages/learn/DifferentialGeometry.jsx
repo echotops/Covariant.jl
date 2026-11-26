@@ -7,8 +7,8 @@ import { refLinks } from '../../data/nav';
 export default function DifferentialGeometry() {
     return (
         <>
-            <p className="learn-title">Differential Geometry</p>
-            <p className="learn-heading" id="metric-tensor">Metric Tensor</p>
+            <h1 className="learn-title">Differential Geometry</h1>
+            <h2 className="learn-heading" id="metric-tensor">Metric Tensor</h2>
             <p className="learn-body">
                 The metric tensor holds the inner products of basis vectors — the same information
                 as the Gram matrix from linear algebra, just packaged so it transforms correctly
@@ -53,7 +53,7 @@ code={`𝔤 = inv(g)
 result={`(1, 1)-Tensor T^j_k
 [-3 2; 6 -4]`}
             />
-            <p className="learn-heading" id="covariant-derivative">Covariant Derivative</p>
+            <h2 className="learn-heading" id="covariant-derivative">Covariant Derivative</h2>
             <p className="learn-body">
                 Coordinates can be defined using <code>Symbolics.jl</code> and the <code>@variables</code> macro.
                 This allows the construction of tensors that are functions of the coordinates. Differentiating
@@ -95,7 +95,7 @@ X = Tensor([sin(θ), 0])
 result={`(1, 1)-Tensor T^j_i
 Num[cos(θ) 0; 0 cos(θ)]`}
             />
-            <p className="learn-heading" id="curvature">Curvature</p>
+            <h2 className="learn-heading" id="curvature">Curvature</h2>
             <p className="learn-body">
                 Curvature measures how much a basis twists as it moves across a space — the reason
                 a vector parallel-transported around a small loop doesn't come back to where it
@@ -140,7 +140,7 @@ code={`einstein(M)`}
 result={`(0, 2)-Tensor
 Num[0 0; 0 0]`}
             />
-            <p className="learn-heading" id="lie-derivative">Lie Derivative</p>
+            <h2 className="learn-heading" id="lie-derivative">Lie Derivative</h2>
             <p className="learn-body">
                 The Lie derivative <Ref to={refLinks.lie}>lie</Ref> measures how a tensor changes as it is carried along the
                 flow of a vector field. For two vector fields it is the Lie bracket, which measures the failure of the

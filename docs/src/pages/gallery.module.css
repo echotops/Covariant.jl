@@ -1,0 +1,139 @@
+.page {
+    padding-top: var(--navbar-h);
+}
+
+.wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 56px var(--page-pad) 90px;
+    box-sizing: border-box;
+}
+
+.title {
+    font-family: var(--font-sans);
+    font-size: var(--text-2xl);
+    font-weight: 400;
+    color: var(--pri);
+    margin: 0 0 10px;
+}
+
+.lead {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.6;
+    color: var(--sec);
+    max-width: 640px;
+    margin: 0 0 40px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 22px;
+    grid-auto-flow: dense;
+}
+
+.card {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--bg-d);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+}
+
+.wide {
+    grid-column: 1 / -1;
+    aspect-ratio: 8 / 3;
+}
+
+@media (min-width: 900px) {
+    .wide {
+        grid-column: span 2;
+    }
+}
+
+/* The plots are cropped to their content, and sit on the same background as the card */
+.img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover .img {
+    transform: scale(1.03);
+}
+
+/* The description slides up over the bottom of the picture on hover */
+.caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 46px 20px 18px;
+    background: linear-gradient(to top, rgba(10, 11, 14, 0.96) 55%, rgba(10, 11, 14, 0));
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    pointer-events: none;
+}
+
+.card:hover .caption {
+    opacity: 1;
+    transform: none;
+}
+
+.cardTitle {
+    font-family: var(--font-sans);
+    font-size: var(--text-md);
+    font-weight: 500;
+    color: var(--pri);
+    margin: 0 0 4px;
+}
+
+.cardBody {
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--sec);
+    margin: 0;
+}
+
+/* With no hover, as on a phone, the description is always shown */
+@media (hover: none) {
+    .caption {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (max-width: 720px) {
+    .wrap {
+        padding-top: 36px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .img,
+    .caption {
+        transition: none;
+    }
+
+    .card:hover .img {
+        transform: none;
+    }
+}

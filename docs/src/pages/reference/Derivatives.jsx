@@ -8,7 +8,7 @@ import { refLinks } from '../../data/nav';
 export default function Derivatives() {
     return (
         <>
-            <p className="learn-title">Derivatives</p>
+            <h1 className="learn-title">Derivatives</h1>
             <p className="learn-body">
                 Differentiation in Covariant is performed via <code>Base.:*</code>, contracting
                 an indexed derivative operator against an <code>IndexedTensor</code>. The derivative
@@ -26,7 +26,7 @@ export default function Derivatives() {
                     ['A', 'IndexedTensor', <>The tensor to differentiate. Components must be symbolic expressions in the coordinates of <code>∂</code>.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`@variables u v
 ∂ = PartialDerivative((u, v))
@@ -61,7 +61,7 @@ Num[1 0; 3 0;;; 0 2; 0 2v]`}
                     ['A', 'IndexedTensor', <>The tensor to differentiate. Components must be symbolic expressions in the coordinates of the underlying <code>PartialDerivative</code>.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`@variables θ φ
 e = Basis([
@@ -101,7 +101,7 @@ Num[0 -cos(θ); 0 cos(θ)*sin(θ)]`}
                     ['A', 'IndexedTensor', <>A purely covariant <Math>{'(0, p)'}</Math>-tensor representing a differential <Math>{'p'}</Math>-form.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`@variables x y z
 ∂ = PartialDerivative((x, y, z))

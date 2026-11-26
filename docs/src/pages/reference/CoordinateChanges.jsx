@@ -4,11 +4,13 @@ import CodeBlock from '../../components/Code/CodeBlock';
 import Math from '../../components/Math/Math';
 import Ref from '../../components/Ref/Ref';
 import { refLinks } from '../../data/nav';
+import coordinate_change from '../../assets/learn/coordinate_change.png';
+import stereographic from '../../assets/learn/stereographic.png';
 
 export default function CoordinateChanges() {
     return (
         <>
-            <p className="learn-title">Coordinate Changes</p>
+            <h1 className="learn-title">Coordinate Changes</h1>
             <p className="learn-body">
                 A tensor is the same geometric object in every chart, and only its components change.
                 A coordinate change is given by the new coordinates as functions of the old ones,
@@ -33,7 +35,7 @@ export default function CoordinateChanges() {
                     ['simple', 'Bool', 'false', <>When <code>true</code>, applies <code>simplify</code> to the result.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`# A radial vector field is (r, 0) in polar coordinates
 @variables x y
@@ -98,7 +100,7 @@ transform(X, (x, y), (x, y, x))`}
                     ['simple', 'Bool', 'false', <>When <code>true</code>, applies <code>simplify</code> to the result.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`# The Cartesian basis in the sheared coordinates
 @variables x y
@@ -109,7 +111,72 @@ transform(e, (x, y), shear, simple=true)`}
 Num[1//2, 1//2]
 Num[1//2, -1//2]`}
                 />
+                <CodeBlock lang="julia" inset={60}
+                    code={`# The polar basis vectors at points of the plane: e_r keeps its length and e_θ grows with r
+@variables x y r θ
+polar = (sqrt(x^2 + y^2), atan(y, x))
+e = transform(Basis([Tensor([1, 0]), Tensor([0, 1])]), (x, y), polar;
+    to=(r, θ), inverse=(r*cos(θ), r*sin(θ)))
+
+e_r, e_θ = lambdify(e.elements[1], (r, θ)), lambdify(e.elements[2], (r, θ))
+e_r((2.0, π/4)), e_θ((2.0, π/4))`}
+                    result={`([0.7071067811865476, 0.7071067811865475], [-1.414213562373095, 1.4142135623730951])`}
+                    img={coordinate_change}
+                />
             </FunctionDocs>
+
+            <h2 className="learn-title">On a Surface</h2>
+            <p className="learn-body">
+                Coordinate changes work the same way on an embedded surface, where the metric is not flat.
+                The surface does not move, and only the numbers describing it do. A new chart gives a
+                different metric, but the same lengths, areas and curvature.
+            </p>
+            <CodeBlock lang="julia" inset={60}
+                code={`# The sphere's metric in stereographic coordinates (X, Y), which are tan(θ/2) times (cos φ, sin φ)
+sphere(a, b) = [cos(b)*sin(a), sin(b)*sin(a), cos(a)]
+S = Manifold((θ, φ), sphere; ranges=(range(0, π, 40), range(0, 2π, 40)))
+
+@variables X Y
+stereo = (tan(θ/2)*cos(φ), tan(θ/2)*sin(φ))
+back = (2atan(sqrt(X^2 + Y^2)), atan(Y, X))
+g = transform(S.metric, (θ, φ), stereo; to=(X, Y), inverse=back)
+
+# At the point (1, 0.5) it is a multiple of the identity, 4 / (1 + X² + Y²)²
+round.(lambdify(g, (X, Y))((1.0, 0.5)), digits=4)`}
+                result={`2×2 Matrix{Float64}:
+ 0.7901  0.0
+ 0.0     0.7901`}
+            />
+            <CodeBlock lang="julia" inset={60}
+                code={`4 / (1 + 1.0^2 + 0.5^2)^2`}
+                result={`0.7901234567901234`}
+            />
+            <CodeBlock lang="julia" inset={60}
+                code={`# Where the chart sits on the sphere, with its basis vectors e_X (blue) and e_Y (orange)
+stereographic(p, q) = [2p, 2q, 1 - p^2 - q^2] / (p^2 + q^2 + 1)
+E = Manifold((X, Y), stereographic; ranges=(range(-4, 4, 120), range(-4, 4, 120)))
+
+plot_surface!(ax3, E)
+for c in -1.5:0.5:1.5
+    plot_path!(ax3, E, t -> [c, t], range(-8, 8, 400), linewidth=2)
+    plot_path!(ax3, E, t -> [t, c], range(-8, 8, 400), linewidth=2)
+end
+points = [[p, q] for p in -1:0.5:1 for q in -1:0.5:1]
+plot_vectors!(ax3, E, points, [Tensor([1.0, 0.0]) for _ in points], lengthscale=0.25)
+plot_vectors!(ax3, E, points, [Tensor([0.0, 1.0]) for _ in points], lengthscale=0.25)`}
+                img={stereographic}
+            />
+            <CodeBlock lang="julia" inset={60}
+                code={`# A shear of the torus's angles, (s, t) = (θ + φ, φ), preserves its area: the determinant of the metric is the same
+torus(a, b) = [(2 + cos(a))*cos(b), (2 + cos(a))*sin(b), sin(a)]
+T = Manifold((θ, φ), torus; ranges=(range(0, 2π, 40), range(0, 2π, 40)))
+
+@variables s t
+h = transform(T.metric, (θ, φ), (θ + φ, φ); to=(s, t), inverse=(s - t, t))
+
+det(lambdify(T.metric, (θ, φ))((0.7, 1.1))), det(lambdify(h, (s, t))((1.8, 1.1)))`}
+                result={`(7.644352320588076, 7.644352320588075)`}
+            />
 
             <PageNav prev="Curvature" next="Simplify & Evaluate" />
         </>

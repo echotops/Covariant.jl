@@ -2,6 +2,7 @@ module CovariantSolver
 
 using Covariant
 using DifferentialEquations
+using LinearAlgebra
 
 const ForwardDiff = Covariant.ForwardDiff
 
@@ -72,6 +73,14 @@ function Covariant.solve_parallel_transport(M::Manifold{N}, path, w0, times; abs
     positions = [Float64[pos(t)[i] for i in 1:N] for t in times]
     velocities = [Float64[vel(t)[i] for i in 1:N] for t in times]
     return Trajectory(collect(Float64, times), positions, velocities, split_states(states, 1:N), sol)
+end
+
+function Covariant.geodesic_fan(M::Manifold{2}, x0, times; directions=64, angles=nothing, kwargs...)
+    angles = angles === nothing ? range(0, 2π, directions + 1)[1:end-1] : angles
+    g = lambdify(metric(M), M.coordinates)(Tuple(x0))
+    # In the orthonormal frame at x0, the vector at angle a is (cos a, sin a), which has components L' \ (cos a, sin a)
+    L = cholesky(Symmetric(g)).L
+    return [solve_geodesic(M, x0, L' \ [cos(a), sin(a)], times; kwargs...) for a in angles]
 end
 
 end

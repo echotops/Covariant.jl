@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# The plot script's environment is resolved on first run
+scripts/Manifest.toml

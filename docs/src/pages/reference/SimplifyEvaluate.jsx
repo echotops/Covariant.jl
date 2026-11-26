@@ -8,7 +8,7 @@ import { refLinks } from '../../data/nav';
 export default function SimplifyEvaluate() {
     return (
         <>
-            <p className="learn-title">Simplify & Evaluate</p>
+            <h1 className="learn-title">Simplify & Evaluate</h1>
 
             <FunctionDocs
                 id="simplify"
@@ -20,7 +20,7 @@ Symbolics.simplify(A::IndexedTensor)`}
                     ['A', 'Tensor | IndexedTensor', <>The tensor whose symbolic components are to be simplified.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`@variables θ φ
 e = Basis([
@@ -59,7 +59,7 @@ ricci_scalar(Manifold((θ, φ), e, simple=true))`}
                     ['dict', 'Dict', <>A dictionary mapping symbolic variables to replacement values or expressions.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`@variables θ φ
 e = Basis([Tensor([1, 0]), Tensor([0, sin(θ)])])
@@ -97,7 +97,7 @@ evaluate(x::Num, dict)`}
                     ['dict', 'Dict', <>A dictionary mapping every symbolic variable to a numeric value. All free symbols in <code>A</code> must be present.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`@variables θ φ
 e = Basis([Tensor([1, 0]), Tensor([0, sin(θ)])])

@@ -14,6 +14,7 @@
   --tn-black: rgb(22, 22, 29);
   --tn-darkgrey: rgb(26, 27, 37);
   --tn-grey: rgb(83, 89, 122);
+  --tn-comment: rgb(122, 128, 165); /* code comments, lighter than --tn-grey so they stay readable on the code background */
   --tn-lightgrey: rgb(135, 138, 162);
   --tn-white: rgb(171, 177, 211);
   --tn-cyan: rgb(85, 182, 212);
@@ -39,6 +40,11 @@
   --text-display: 52px; /* hero headline only */
 
   --navbar-h: 64px;
+  --page-pad: 60px;   /* side padding of page text and code blocks */
+  --code-inset: 60px; /* how far an inset code block steps in */
+  --drawer-w: 266px;
+  --drawer-ms: 0.32s;
+  --drawer-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --sidebar-w: 270px;
   --right-w: 200px;
   --content-max: 680px;
@@ -46,6 +52,26 @@
   --radius-sm: 6px;
   --radius-md: 6px;
   --radius-lg: 20px;
+}
+
+@media (max-width: 960px) {
+  :root {
+    --page-pad: 40px;
+    --code-inset: 30px;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --page-pad: 20px;
+    --code-inset: 0px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --drawer-ms: 0s;
+  }
 }
 
 body {
@@ -80,7 +106,8 @@ body {
   font-family: var(--font-sans);
   color: var(--pri);
   font-size: var(--text-2xl);
-  margin: 30px 60px;
+  font-weight: 400;
+  margin: 30px var(--page-pad);
   max-width: 900px;
 }
 
@@ -88,7 +115,8 @@ body {
   font-family: var(--font-sans);
   color: var(--pri);
   font-size: var(--text-xl);
-  margin: 20px 60px;
+  font-weight: 400;
+  margin: 20px var(--page-pad);
   max-width: 900px;
   scroll-margin-top: 80px;
 }
@@ -97,7 +125,7 @@ body {
   font-family: var(--font-sans);
   color: var(--sec);
   font-size: var(--text-base);
-  margin: 10px 60px;
+  margin: 10px var(--page-pad);
   max-width: 900px;
   line-height: 1.5;
 }
@@ -259,7 +287,7 @@ a.ref-link:hover code {
 .token.number     { color: var(--tn-orange)     !important; }
 .token.operator   { color: var(--tn-blue)       !important; }
 .token.string     { color: var(--tn-green)      !important; }
-.token.comment    { color: var(--tn-grey)       !important; }
+.token.comment    { color: var(--tn-comment)    !important; }
 .token.punctuation{ color: var(--tn-lavender)   !important; }
 .token.constant   { color: var(--tn-orange)     !important; }
 .token.function   { color: var(--tn-cyan)       !important; }

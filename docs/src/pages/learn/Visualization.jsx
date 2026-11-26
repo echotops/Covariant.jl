@@ -10,8 +10,8 @@ import vectorfield from '../../assets/learn/vectorfield.png';
 export default function Visualization() {
     return (
         <>
-            <p className="learn-title">Visualization</p>
-            <p className="learn-heading" id="setup">Setup</p>
+            <h1 className="learn-title">Visualization</h1>
+            <h2 className="learn-heading" id="setup">Setup</h2>
             <p className="learn-body">
                 Plotting with Covariant can be accomplished with GLMakie in <code>Makie.jl</code>.
                 Everything is plotted on a <Ref to={refLinks.Manifold}>Manifold</Ref>, which holds the
@@ -35,7 +35,7 @@ embedding(u, v) = [
 φs = range(0, 2π, 50)
 M = Manifold((θ, φ), embedding; ranges=(θs, φs))`}
             />
-            <p className="learn-heading" id="surfaces">Surfaces</p>
+            <h2 className="learn-heading" id="surfaces">Surfaces</h2>
             <p className="learn-body">
                 Surfaces can be plotted with <Ref to={refLinks['plot_surface!']}>plot_surface!</Ref>
             </p>
@@ -43,7 +43,7 @@ M = Manifold((θ, φ), embedding; ranges=(θs, φs))`}
 code={`plot_surface!(ax3, M)`} 
 img={surface}
             />
-            <p className="learn-heading" id="paths">Paths</p>
+            <h2 className="learn-heading" id="paths">Paths</h2>
             <p className="learn-body">
                 Paths are defined as parametrics and then plotted with <Ref to={refLinks['plot_path!']}>plot_path!</Ref>
             </p>
@@ -53,7 +53,7 @@ times = range(0, 1.0, 50)
 plot_path!(ax3, M, λ, times)`}
 img={path}
             />
-            <p className="learn-heading" id="scalar-fields">Scalar Fields</p>
+            <h2 className="learn-heading" id="scalar-fields">Scalar Fields</h2>
             <p className="learn-body">
                 Scalar functions of the <code>@variables</code> can be plotted with <Ref to={refLinks['plot_scalar!']}>plot_scalar!</Ref>
             </p>
@@ -62,7 +62,7 @@ code={`R = ricci_scalar(M)
 plot_scalar!(ax3, M, R)`}
 img={scalarfield}
             />
-            <p className="learn-heading" id="vector-fields">Vector Fields</p>
+            <h2 className="learn-heading" id="vector-fields">Vector Fields</h2>
             <p className="learn-body">
                 Vector functions of the <code>@variables</code> can be plotted with <Ref to={refLinks['plot_vectors!']}>plot_vectors!</Ref>
             </p>

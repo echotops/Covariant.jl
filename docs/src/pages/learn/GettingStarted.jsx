@@ -4,8 +4,8 @@ import PageNav from '../../components/PageNav/PageNav';
 export default function GettingStarted() {
     return (
         <>
-            <p className="learn-title">Getting Started</p>
-            <p className="learn-heading" id="installation">Installation</p>
+            <h1 className="learn-title">Getting Started</h1>
+            <h2 className="learn-heading" id="installation">Installation</h2>
             <p className="learn-body">
                  Covariant.jl can be installed by either running
             </p>
@@ -19,7 +19,7 @@ julia> Pkg.add("https://github.com/echotops/Covariant.jl")`
             <CodeBlock lang="julia pkg" code={
 `pkg> add https://github.com/echotops/Covariant.jl`
             } />
-            <p className="learn-heading" id="quick-start">Quick Start</p>
+            <h2 className="learn-heading" id="quick-start">Quick Start</h2>
             <p className="learn-body">
                  First, to import Covariant, run
             </p>

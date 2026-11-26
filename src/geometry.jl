@@ -371,3 +371,106 @@ function sectional_curvature(M::Manifold, X::Tensor, Y::Tensor)
     return M.simple ? tidy(simplify(K; expand=true)) : K
 end
 
+
+"""
+Compute the principal curvatures of an embedded surface at a point, and the directions they act along
+
+principal_curvatures(M, x)
+
+M is a Manifold with an embedding into 3D and x is a point in its coordinates. Returns a named tuple
+`(curvatures, directions)`, where `curvatures = (κ₁, κ₂)` are in increasing order and `directions = (d₁, d₂)`
+are the unit tangent vectors they act along, as components in the coordinate basis. Their product is the
+Gaussian curvature. The sign of a curvature follows the normal ∂₁X × ∂₂X, so flipping the order of the
+coordinates flips it.
+
+At an umbilic, where the two curvatures are equal, every direction is principal and the directions returned
+are arbitrary.
+
+# Examples
+```
+julia> torus(a, b) = [(2 + cos(a))*cos(b), (2 + cos(a))*sin(b), sin(a)]
+julia> M = Manifold((θ, φ), torus)
+julia> principal_curvatures(M, [0.0, 0.0])
+(curvatures = (0.3333333333333333, 1.0), directions = ([0.0, 0.3333333333333333], [1.0, 0.0]))
+```
+"""
+function principal_curvatures(M::Manifold, x)
+    M.embedding === nothing && error("principal_curvatures needs a Manifold with an embedding")
+    length(M.coordinates) == 2 || error("principal_curvatures needs a surface, but this manifold has dimension $(length(M.coordinates))")
+    p = collect(Float64, x)
+    f(q) = M.embedding(q...)
+    length(f(p)) == 3 || error("principal_curvatures needs an embedding into 3D, but this one has $(length(f(p))) components")
+    J = ForwardDiff.jacobian(f, p)
+    # H[c + 3(i - 1), j] is the second derivative ∂ⱼ∂ᵢ of component c
+    H = ForwardDiff.jacobian(q -> vec(ForwardDiff.jacobian(f, q)), p)
+    n = cross(J[:, 1], J[:, 2])
+    n ./= norm(n)
+    II = [sum(n[c] * H[c + 3 * (i - 1), j] for c in 1:3) for i in 1:2, j in 1:2]
+    g = J' * J
+    # In an orthonormal frame the shape operator is symmetric, so its eigenvectors are orthogonal
+    L = cholesky(Symmetric(g)).L
+    A = Symmetric(L \ II / L')
+    decomposition = eigen(A)
+    # The sign of an eigenvector is arbitrary, so make the first nonzero component positive
+    orient(d) = (d[findfirst(x -> abs(x) > 1e-12, d)] < 0 ? -d : d) .+ 0.0
+    directions = [orient(L' \ decomposition.vectors[:, k]) for k in 1:2]
+    return (curvatures=(decomposition.values[1], decomposition.values[2]), directions=(directions[1], directions[2]))
+end
+
+"""
+Build the embedding of a surface of revolution from its metric
+
+embed_revolution(M; samples=2000)
+
+M is a 2-dimensional Manifold with coordinates (u, φ) and a metric of the form E(u) du² + G(u) dφ², given
+ranges. The surface is the one whose profile has radius ρ(u) = √G and height z(u), where
+z′² = E − ρ′². Returns a new Manifold with the same metric and ranges and the embedding
+(u, φ) ↦ (ρ cos φ, ρ sin φ, z), which can be plotted with plot_surface!. The height is found by numerical
+integration, so the embedding is piecewise linear in u.
+
+This shows what a metric looks like as a surface, the way the funnel picture of the Schwarzschild
+geometry is drawn. It needs E ≥ ρ′² over the whole range, which says the metric can be realized in 3D.
+
+# Examples
+```
+julia> @variables r φ
+julia> m = 1.0
+julia> g = Tensor([1 / (1 - 2m / r) 0; 0 r^2], :co, :co)
+julia> M = Manifold((r, φ), g; ranges=(range(2.05, 8, 60), range(0, 2π, 80)))
+julia> S = embed_revolution(M)
+```
+"""
+function embed_revolution(M::Manifold; samples=2000)
+    length(M.coordinates) == 2 || error("embed_revolution needs a surface, but this manifold has dimension $(length(M.coordinates))")
+    M.ranges === nothing && error("embed_revolution needs a Manifold with ranges")
+    u, φ = M.coordinates
+    g = M.metric.data
+    if !iszero(g[1, 2]) || !iszero(g[2, 1])
+        error("embed_revolution needs a diagonal metric E(u) du² + G(u) dφ²")
+    end
+    for entry in (g[1, 1], g[2, 2])
+        any(isequal(Symbolics.value(φ)), Symbolics.get_variables(entry)) &&
+            error("embed_revolution needs a metric that does not depend on $φ")
+    end
+    E = lambdify(g[1, 1], (u, φ))
+    ρ = lambdify(sqrt(g[2, 2]), (u, φ))
+    dρ = lambdify(Symbolics.derivative(sqrt(g[2, 2]), u), (u, φ))
+    lo, hi = extrema(M.ranges[1])
+    us = range(lo, hi, samples)
+    slope = map(us) do s
+        d = E((s, 0.0)) - dρ((s, 0.0))^2
+        d < -1e-9 && error("The metric cannot be embedded as a surface of revolution at $(u) = $s, since E < ρ′² there")
+        sqrt(max(d, 0.0))
+    end
+    z = zeros(samples)
+    for i in 2:samples
+        z[i] = z[i - 1] + (slope[i - 1] + slope[i]) / 2 * step(us)
+    end
+    height(s) = begin
+        t = clamp((s - lo) / step(us), 0, samples - 1 - 1e-9)
+        i = floor(Int, t) + 1
+        z[i] + (t - (i - 1)) * (z[i + 1] - z[i])
+    end
+    embedding(a, b) = [ρ((a, b)) * cos(b), ρ((a, b)) * sin(b), height(a)]
+    return Manifold(M.coordinates, M.metric; ranges=M.ranges, embedding=embedding, simple=M.simple)
+end

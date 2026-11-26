@@ -4,11 +4,14 @@ import CodeBlock from '../../components/Code/CodeBlock';
 import Math from '../../components/Math/Math';
 import vectorfield from '../../assets/learn/vectorfield.png';
 import ptvector from '../../assets/learn/ptvector.png';
+import vectors_flat from '../../assets/learn/vectors_flat.png';
+import vectors_gradient from '../../assets/learn/vectors_gradient.png';
+import vectors_geodesic from '../../assets/learn/vectors_geodesic.png';
 
 export default function VectorFields() {
     return (
         <>
-            <p className="learn-title">Vector Fields</p>
+            <h1 className="learn-title">Vector Fields</h1>
             <p className="learn-body">
                 <code>plot_vectors!</code> has two forms — a field defined over the whole surface,
                 or a list of individual vectors at specified positions. Both draw arrows with GLMakie,
@@ -35,7 +38,7 @@ export default function VectorFields() {
                     ['colormap', 'Any', ':viridis', <>The colormap used to color arrows by length.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`# On a flat chart
 fig = Figure()
@@ -47,6 +50,7 @@ F = Manifold((u, v); ranges=(range(-2, 2, 30), range(-2, 2, 30)))
 # Rotational vector field
 X = Tensor([-v, u])
 plot_vectors!(ax, F, X, spacing=2, normalize=true)`}
+                    img={vectors_flat}
                 />
                 <CodeBlock lang="julia" inset={60}
                     code={`# On the sphere
@@ -68,6 +72,7 @@ f = sin(θ)^2 * cos(φ)
 ∂ = PartialDerivative((θ, φ))
 gradf = (∂[:i] * f).tensor
 plot_vectors!(ax3, M, gradf, spacing=2, lengthscale=0.1, colormap=:RdBu)`}
+                    img={vectors_gradient}
                 />
             </FunctionDocs>
 
@@ -88,7 +93,7 @@ plot_vectors!(ax3, M, gradf, spacing=2, lengthscale=0.1, colormap=:RdBu)`}
                     ['colormap', 'Any', ':viridis', <>The colormap used to color arrows by length.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`# Visualizing parallel-transported vectors alongside initial vectors
 x0 = [π/4, 3π/4]
@@ -114,11 +119,12 @@ v0 = [0.5, -0.5]
 times = range(0.0, 5.0, 20)
 trajectory = solve_geodesic(M, x0, v0, times)
 plot_vectors!(ax3, M, trajectory,
-    normalize=true, lengthscale=0.1, colormap=:viridis)`}
+    normalize=true, lengthscale=0.25, colormap=:viridis)`}
+                    img={vectors_geodesic}
                 />
             </FunctionDocs>
 
-            <PageNav prev="Scalar Fields" next="Geodesics" />
+            <PageNav prev="Scalar Fields" next="Covector Fields" />
         </>
     );
 }

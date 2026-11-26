@@ -6,11 +6,12 @@ import Ref from '../../components/Ref/Ref';
 import { refLinks } from '../../data/nav';
 import ptvector from '../../assets/learn/ptvector.png';
 import ptpath from '../../assets/learn/ptpath.png';
+import holonomy from '../../assets/learn/holonomy.png';
 
 export default function ParallelTransport() {
     return (
         <>
-            <p className="learn-title">Parallel Transport</p>
+            <h1 className="learn-title">Parallel Transport</h1>
             <p className="learn-body">
                 A vector is transported along a path, which is either a parametric function or
                 a <Ref to={refLinks.Trajectory}>Trajectory</Ref> from <Ref to={refLinks.solve_geodesic}>solve_geodesic</Ref>.
@@ -34,7 +35,7 @@ export default function ParallelTransport() {
                     ['reltol', 'Float64', '1e-5', <>Relative tolerance passed to the ODE solver.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`# Transport along a straight line in coordinates: a constant direction
 x0 = [π/4, 3π/4]
@@ -66,6 +67,23 @@ plot_vectors!(ax3, M, trajectory, spacing=5, lengthscale=0.1, colormap=:ice)`}
                     code={`# Along a geodesic: pass the solved geodesic as the path
 geodesic = solve_geodesic(M, [π/2, π/6], [0.5, -0.5], range(0.0, 5.0, 50))
 transported = solve_parallel_transport(M, geodesic, [1.0, 0.0], range(0.0, 5.0, 50))`}
+                />
+                <CodeBlock lang="julia" inset={60}
+                    code={`# Around a latitude circle, the vector returns rotated: the holonomy of the loop
+loop(t) = [π/4, t]
+trajectory = solve_parallel_transport(M, loop, [1.0, 0.0], range(0.0, 2π, 200);
+    abstol=1e-9, reltol=1e-9)
+
+plot_path!(ax3, M, trajectory)
+plot_vectors!(ax3, M, trajectory, spacing=16, lengthscale=0.25, colormap=:ice)`}
+                    img={holonomy}
+                />
+                <CodeBlock lang="julia" inset={60}
+                    code={`# The angle it turns through, in the orthonormal frame (w^θ, sin θ w^φ)
+w0, w1 = trajectory.vectors[1], trajectory.vectors[end]
+angle(w) = atan(sin(π/4) * w[2], w[1])
+angle(w1) - angle(w0)`}
+                    result={`1.8403023690221156`}
                 />
             </FunctionDocs>
 

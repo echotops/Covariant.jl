@@ -13,6 +13,23 @@ function learn_solver()
         plot_path!(ax3, M, trajectory)
     end
     @ex begin
+        @variables u v
+        x0 = [π/2, 0.0]
+        for α in range(-1.2, 1.2, 9)
+            trajectory = solve_geodesic(M, x0, [cos(α), sin(α)], range(0.0, π, 120))
+            plot_path!(ax3, M, trajectory)
+        end
+
+        saddle(a, b) = [a, b, (a^2 - b^2)/2]
+        G = Manifold((u, v), saddle; ranges=(range(-1.6, 1.6, 60), range(-1.6, 1.6, 60)))
+        ax4 = Axis3(fig[1, 2])
+        plot_surface!(ax4, G)
+        for α in range(-1.2, 1.2, 9)
+            trajectory = solve_geodesic(G, [0.0, 0.0], [cos(α), sin(α)], range(0.0, 1.4, 120))
+            plot_path!(ax4, G, trajectory)
+        end
+    end
+    @ex begin
         x0 = [π/4, 3π/4]
         v0 = [0.5, 2]
         w0 = [2,  0]

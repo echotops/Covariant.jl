@@ -25,6 +25,15 @@ export default function LearnLayout() {
     useEffect(() => setSidebarOpen(false), [pathname]);
 
     useEffect(() => {
+        const query = window.matchMedia('(max-width: 960px)');
+        const onChange = (e) => {
+            if (!e.matches) setSidebarOpen(false);
+        };
+        query.addEventListener('change', onChange);
+        return () => query.removeEventListener('change', onChange);
+    }, []);
+
+    useEffect(() => {
         const current = findSection(pathname);
         document.title = current ? `${current.heading} — Covariant.jl` : 'Covariant.jl';
     }, [pathname]);

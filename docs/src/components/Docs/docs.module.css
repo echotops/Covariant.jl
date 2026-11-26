@@ -3,11 +3,11 @@
 }
 
 .attribute {
-    margin: 10px 60px;
+    margin: 10px var(--page-pad);
 }
 
 .title {
-    margin: 0 60px;
+    margin: 0 var(--page-pad);
     font-size: var(--text-lg);
     color: var(--pri);
 }

@@ -8,7 +8,7 @@ import { refLinks } from '../../data/nav';
 export default function DifferentialOperators() {
     return (
         <>
-            <p className="learn-title">Differential Operators</p>
+            <h1 className="learn-title">Differential Operators</h1>
 
             <TypeDocs
                 id="partial-derivative"
@@ -19,7 +19,7 @@ export default function DifferentialOperators() {
                     ['coordinates', 'NTuple{N, Num}', <>The tuple of symbolic coordinates to differentiate with respect to, defined with the <code>@variables</code> macro.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`@variables u v
 ∂ = PartialDerivative((u, v))
@@ -54,7 +54,7 @@ Num[2u*v u^2; 0 1]`}
                     ['partial', 'PartialDerivative', <>The underlying partial derivative operator, providing differentiation with respect to the coordinates.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`@variables θ φ
 e = Basis([
@@ -94,7 +94,7 @@ Num[cos(θ) 0; 0 cos(θ)]`}
                     ['partial', 'PartialDerivative', <>The underlying partial derivative operator, providing differentiation with respect to the coordinates.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`@variables u v
 ∂ = PartialDerivative((u, v))

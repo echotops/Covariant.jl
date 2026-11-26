@@ -3,7 +3,7 @@ import Prism from 'prismjs';
 import 'prismjs/components/prism-julia';
 import style from './code.module.css';
 
-export default function CodeBlock({ code, inset = 0, result = null, img = null, lang = 'julia' }) {
+export default function CodeBlock({ code, inset = 0, result = null, img = null, video = null, wide = false, lang = 'julia' }) {
     const ref = useRef(null);
 
     useEffect(() => {
@@ -21,13 +21,20 @@ export default function CodeBlock({ code, inset = 0, result = null, img = null, 
     };
 
     return (
-        <div className={style.codeblock} style={{ marginLeft: inset + 60 }} data-block="code-block">
+        <div className={style.codeblock} style={{ marginLeft: `calc(var(--page-pad) + ${inset / 60} * var(--code-inset))` }} data-block="code-block">
             <span className={style.codecopy} onClick={copy} data-block="code-copy">copy</span>
             <pre><code ref={ref} className={`language-${lang}`}>{code}</code></pre>
             <div className={`${style.result} ${result === null ? style.hide : ''}`}>{result}</div>
-            <div className={`${style.imgblock} ${img === null ? style.hide : ''}`}>
-                <img className={style.img} src={img} alt="Logo" />
-            </div>
+            {img !== null && (
+                <div className={style.imgblock}>
+                    <img className={`${style.img} ${wide ? style.wide : ''}`} src={img} alt="Output of the example above" loading="lazy" decoding="async" />
+                </div>
+            )}
+            {video !== null && (
+                <div className={style.imgblock}>
+                    <video className={style.img} src={video} autoPlay loop muted playsInline aria-label="Animated output of the example above" />
+                </div>
+            )}
         </div>
     );
 }

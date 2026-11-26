@@ -6,7 +6,7 @@ import { refLinks } from '../../data/nav';
 export default function Symbolic() {
     return (
         <>
-            <p className="learn-title">Symbolic</p>
+            <h1 className="learn-title">Symbolic</h1>
             <p className="learn-body">
                 Once coordinates are declared with <code>@variables</code>, most geometry and calculus
                 functions return components as <code>Num</code>, the symbolic expression type from
@@ -16,7 +16,7 @@ export default function Symbolic() {
                 and <Ref to={refLinks.evaluate}>evaluate</Ref> cover that shaping, from cleaning up an expression to pinning
                 it down to a single number.
             </p>
-            <p className="learn-heading" id="simplify">Simplify</p>
+            <h2 className="learn-heading" id="simplify">Simplify</h2>
             <p className="learn-body">
                 Symbolic results are rarely in their simplest form, since each step of a calculation
                 accumulates whatever terms fall out of it. <code>simplify</code> applies
@@ -46,7 +46,7 @@ code={`# Equivalent to simplify(ricci_scalar(M))
 ricci_scalar(Manifold((θ, φ), e, simple=true))`}
 result={`2`}
             />
-            <p className="learn-heading" id="substitute">Substitute</p>
+            <h2 className="learn-heading" id="substitute">Substitute</h2>
             <p className="learn-body">
                 <code>substitute</code> replaces symbolic variables in a <Ref to={refLinks.Tensor}>Tensor</Ref> with
                 concrete values or other expressions, component-wise, using a dictionary. Unlike
@@ -71,7 +71,7 @@ substitute(X, Dict(u => v^2)) # Partial, and replacing with an expression`}
 result={`(1, 0)-Tensor
 Num[v^5, sin(v^2) + v]`}
             />
-            <p className="learn-heading" id="evaluate">Evaluate</p>
+            <h2 className="learn-heading" id="evaluate">Evaluate</h2>
             <p className="learn-body">
                 <code>evaluate</code> is a stricter version of <Ref to={refLinks.substitute}>substitute</Ref> that fully
                 resolves a symbolic <Ref to={refLinks.Tensor}>Tensor</Ref>, or a scalar <code>Num</code>, down to

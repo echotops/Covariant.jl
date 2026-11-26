@@ -269,4 +269,56 @@ using Symbolics
             @test isequal((⋆(α)).data[2], 1)
         end
     end
+
+    @testset "Surfaces" begin
+        @variables θ φ r
+        sphere(a, b) = [cos(b)*sin(a), sin(b)*sin(a), cos(a)]
+        torus(a, b) = [(2 + cos(a))*cos(b), (2 + cos(a))*sin(b), sin(a)]
+
+        @testset "Principal curvatures" begin
+            S = principal_curvatures(Manifold((θ, φ), sphere), [1.0, 0.5])
+            # The sign follows the normal ∂θ × ∂φ, which points inward on the sphere
+            @test all(≈(-1.0), S.curvatures)
+
+            T = Manifold((θ, φ), torus)
+            κ = principal_curvatures(T, [0.0, 0.0])
+            @test κ.curvatures[1] ≈ 1 / 3
+            @test κ.curvatures[2] ≈ 1.0
+            # The directions are unit vectors in the metric and orthogonal
+            g = [1 0; 0 9]
+            d1, d2 = κ.directions
+            @test d1' * g * d1 ≈ 1
+            @test d1' * g * d2 + 1 ≈ 1
+
+            # The product of the principal curvatures is the Gaussian curvature
+            x = [0.7, 1.1]
+            K = Covariant.evaluate(gaussian_curvature(T), Dict(θ => x[1], φ => x[2]))
+            @test prod(principal_curvatures(T, x).curvatures) ≈ K
+
+            @test_throws ErrorException principal_curvatures(Manifold((θ, φ), Tensor([1 0; 0 1], :co, :co)), [0.0, 0.0])
+        end
+
+        @testset "Surfaces of revolution" begin
+            # The sphere's metric is realized by a sphere
+            g = Tensor([1 0; 0 sin(θ)^2], :co, :co)
+            M = Manifold((θ, φ), g; ranges=(range(0.1, π - 0.1, 20), range(0, 2π, 20)))
+            S = embed_revolution(M)
+            for t in (0.5, 1.5, 2.5)
+                p = S.embedding(t, 0.3)
+                @test hypot(p[1], p[2]) ≈ sin(t)
+            end
+            # The height is a sphere's, up to a constant, since z′ = |sin θ|
+            @test S.embedding(2.5, 0.0)[3] - S.embedding(0.5, 0.0)[3] ≈ cos(0.5) - cos(2.5) atol=1e-3
+
+            # Flamm's paraboloid, from the spatial metric of Schwarzschild: z = 2√(2m(r - 2m))
+            m = 1.0
+            F = Manifold((r, φ), Tensor([1 / (1 - 2m / r) 0; 0 r^2], :co, :co); ranges=(range(2.0001, 9, 40), range(0, 2π, 20)))
+            z(s) = embed_revolution(F).embedding(s, 0.0)[3]
+            @test z(6.0) - z(3.0) ≈ 2 * sqrt(2m * 4) - 2 * sqrt(2m * 1) atol=1e-3
+
+            # A metric that cannot be realized as a surface of revolution is refused
+            @test_throws ErrorException embed_revolution(Manifold((θ, φ), Tensor([1 0; 0 100θ^2], :co, :co); ranges=(range(1.0, 2.0, 5), range(0, 1, 5))))
+            @test_throws ErrorException embed_revolution(Manifold((θ, φ), Tensor([1 θ; θ φ], :co, :co); ranges=(range(0, 1, 5), range(0, 1, 5))))
+        end
+    end
 end

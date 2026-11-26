@@ -6,7 +6,7 @@ import Math from '../../components/Math/Math';
 export default function Curvature() {
     return (
         <>
-            <p className="learn-title">Curvature</p>
+            <h1 className="learn-title">Curvature</h1>
             <p className="learn-body">
                 All four functions below take a <code>Manifold</code>. Each quantity is computed once and
                 cached on the manifold, so asking for the Ricci tensor after the Riemann tensor reuses it.
@@ -22,7 +22,7 @@ export default function Curvature() {
                     ['M', 'Manifold', <>The manifold to compute on, with symbolic coordinates and a metric.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`# Riemann tensor on the 2-sphere
 @variables θ φ
@@ -55,7 +55,7 @@ Num[0 0; 0 0;;; 0 0; 0 0;;;; 0 0; 0 0;;; 0 0; 0 0]`}
                     ['M', 'Manifold', <>The manifold to compute on, with symbolic coordinates and a metric.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`@variables θ φ
 e = Basis([
@@ -85,7 +85,7 @@ Real[1 0; 0 sin(θ)^2]`}
                     ['M', 'Manifold', <>The manifold to compute on, with symbolic coordinates and a metric.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`@variables θ φ
 e = Basis([
@@ -115,7 +115,7 @@ ricci_scalar(F)`}
                     ['M', 'Manifold', <>The manifold to compute on, with symbolic coordinates and a metric.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`# The Einstein tensor vanishes identically in any 2D space,
 # regardless of curvature — a low-dimensional degeneracy of
@@ -141,7 +141,7 @@ Num[0 0; 0 0]`}
                     ['M', 'Manifold', <>A 2-dimensional manifold.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`@variables θ φ
 M = Manifold((θ, φ), Basis([Tensor([1, 0]), Tensor([0, sin(θ)])]), simple=true)
@@ -168,12 +168,45 @@ gaussian_curvature(H)`}
                     ['Y', 'Tensor', <>A <Math>{'(1, 0)'}</Math>-tensor, independent of <code>X</code>.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`@variables θ φ
 M = Manifold((θ, φ), Basis([Tensor([1, 0]), Tensor([0, sin(θ)])]), simple=true)
 sectional_curvature(M, Tensor([1, 2]), Tensor([-1, 3]))`}
                     result={`1`}
+                />
+            </FunctionDocs>
+
+            <FunctionDocs
+                id="principal-curvatures"
+                name="principal_curvatures"
+                code={`principal_curvatures(M, x)`}
+                description={<>Computes the principal curvatures of an embedded surface at a point, and the directions they act along. These are the largest and smallest curvatures of the curves on the surface through the point, and the eigenvalues and eigenvectors of the shape operator <Math display>{'S = g^{-1} \\mathrm{II}, \\quad \\mathrm{II}_{ij} = \\partial_i \\partial_j X \\cdot n'}</Math> Their product is the Gaussian curvature. It is numeric and uses automatic differentiation of the embedding, so it needs only the embedding and no symbolic metric. Returns a named tuple with the curvatures in increasing order and the matching unit directions, as components in the coordinate basis. Signs follow the normal <Math>{'\\partial_1 X \\times \\partial_2 X'}</Math>. At an umbilic, where the two are equal, the directions are arbitrary.</>}
+                args={[
+                    ['M', 'Manifold', <>A surface with an embedding into 3D.</>],
+                    ['x', 'Vector{Float64}', <>The coordinate values of the point.</>],
+                ]}
+            >
+                <h3 className="learn-heading">Examples</h3>
+                <CodeBlock lang="julia" inset={60}
+                    code={`# On the outside of a torus, the curvatures are 1/3 around the ring and 1 around the tube
+@variables θ φ
+torus(a, b) = [(2 + cos(a))*cos(b), (2 + cos(a))*sin(b), sin(a)]
+T = Manifold((θ, φ), torus)
+principal_curvatures(T, [0.0, 0.0])`}
+                    result={`(curvatures = (0.3333333333333333, 1.0), directions = ([0.0, 0.3333333333333333], [1.0, 0.0]))`}
+                />
+                <CodeBlock lang="julia" inset={60}
+                    code={`# Their product is the Gaussian curvature
+prod(principal_curvatures(T, [0.7, 1.1]).curvatures)`}
+                    result={`0.2766314080427443`}
+                />
+                <CodeBlock lang="julia" inset={60}
+                    code={`# Every point of a sphere is an umbilic, so both curvatures are equal. Their sign is
+# negative because the normal, the cross product of the two coordinate vectors, points inward
+sphere(a, b) = [cos(b)*sin(a), sin(b)*sin(a), cos(a)]
+round.(principal_curvatures(Manifold((θ, φ), sphere), [1.0, 0.5]).curvatures, digits=6)`}
+                    result={`(-1.0, -1.0)`}
                 />
             </FunctionDocs>
 

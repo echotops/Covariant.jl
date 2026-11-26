@@ -8,7 +8,7 @@ import { refLinks } from '../../data/nav';
 export default function MetricConnections() {
     return (
         <>
-            <p className="learn-title">Metric & Connections</p>
+            <h1 className="learn-title">Metric & Connections</h1>
 
             <FunctionDocs
                 id="manifold"
@@ -31,7 +31,7 @@ Manifold(coordinates; ranges=nothing, embedding=nothing)`}
                     ['simple', 'Bool', 'false', <>Whether curvature results are simplified symbolically.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`# The unit sphere from its embedding in 3D. The metric
 # and the tangent basis are found from the embedding
@@ -67,7 +67,7 @@ F = Manifold((u, v); ranges=(range(-2, 2, 30), range(-2, 2, 30)))`}
                     ['simple', 'Bool', 'false', <>When <code>true</code>, applies <code>simplify</code> to the result. Useful when the basis elements are symbolic expressions.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`# Euclidean metric from the standard Cartesian basis
 e = Basis([Tensor([1, 0]), Tensor([0, 1])])
@@ -107,7 +107,7 @@ metric(e)`}
                     ['A', 'Tensor', <>A rank-2 tensor with both indices sharing the same variance — either a <Math>{'(0, 2)'}</Math> or <Math>{'(2, 0)'}</Math>-tensor.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`e = Basis([Tensor([1, 0]), Tensor([0, 1])])
 g = metric(e)
@@ -135,7 +135,7 @@ g = metric(e)
                     ['timelike_positive', 'Bool', <>Sign convention. <code>false</code> (default) uses <Math>{'(-, +, +, +)'}</Math>; <code>true</code> uses <Math>{'(+, -, -, -)'}</Math>.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`# Constructing the Minkowski metric with (-, +, +, +) convention
 η = metric(
@@ -175,7 +175,7 @@ g = metric(e)
                     ['M', 'Manifold', <>The manifold to compute on, with symbolic coordinates and a metric. Construct it with <code>simple=true</code> to simplify the result.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`@variables θ φ
 e = Basis([
@@ -207,7 +207,7 @@ Num[cos(θ) 0; 0 cos(θ)]`}
                     ['M', 'Manifold', <>The manifold to build the connection on.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`@variables θ φ
 e = Basis([
@@ -243,7 +243,7 @@ Num[cos(θ) 0; 0 cos(θ)]`}
                     ['simple', 'Bool', 'false', <>When <code>true</code>, applies <code>simplify</code> to the result.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`@variables u v
 ∂ = PartialDerivative((u, v))

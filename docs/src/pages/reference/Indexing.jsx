@@ -8,7 +8,7 @@ import { refLinks } from '../../data/nav';
 export default function Indexing() {
     return (
         <>
-            <p className="learn-title">Indexing</p>
+            <h1 className="learn-title">Indexing</h1>
             <p className="learn-body">
                 All indexing in Covariant is performed through Julia's <code>Base.getindex</code>,
                 called via the standard bracket syntax <code>A[...]</code>. Integer indices evaluate
@@ -27,7 +27,7 @@ export default function Indexing() {
                     ['indices...', 'Int | Symbol', <>One index per contravariant index of <code>A</code>, or one per covariant index for a purely covariant tensor. Mixing integers and symbols is allowed.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`v = Tensor([1, 2])
 v[1]       # Integer index — returns a scalar
@@ -64,7 +64,7 @@ A[:i][:i]   # trace`}
                     ['indices...', 'Int | Symbol', <>One index per covariant index of the underlying tensor. Mixing integers and symbols is allowed.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`L = Tensor([4 -2; 1 1])
 L[:i][:j]   # Second bracket labels the covariant index`}
@@ -94,7 +94,7 @@ L[:i][1]`}
                     ['indices...', 'Int | Symbol', <>Exactly two indices.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`δ = KroneckerDelta()
 δ[1, 1]    # Equal integer indices → 1
@@ -121,7 +121,7 @@ L[:i][:j] * δ[:i, :k]   # Relabels contravariant index i → k, stored with k f
                     ['indices...', 'Int | Symbol', <>Any number of indices, matching the dimension of the space.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`ε = LeviCivita()
 ε[1, 2]    # Even permutation → 1
@@ -150,7 +150,7 @@ v[:i] * u[:j] * ε[:i, :j]   # Signed area`}
                     ['indices...', 'Symbol', <>A single symbolic index.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`@variables u v
 ∂ = PartialDerivative((u, v))
@@ -176,7 +176,7 @@ Num[v u; 0 2v]`}
                     ['indices...', 'Symbol', <>A single symbolic index.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`@variables θ φ
 e = Basis([Tensor([1, 0]), Tensor([0, sin(θ)])])
@@ -203,7 +203,7 @@ Num[cos(θ) 0; 0 cos(θ)]`}
                     ['indices...', 'Symbol', <>A single symbolic index.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`@variables u v
 ∂ = PartialDerivative((u, v))
@@ -233,7 +233,7 @@ Num[0 0; 0 0;;; 0 0; 0 0]`}
                     ['indices...', 'Int | Symbol', <>One or more integer or symbolic indices.</>],
                 ]}
             >
-                <p className="learn-heading">Examples</p>
+                <h3 className="learn-heading">Examples</h3>
                 <CodeBlock lang="julia" inset={60}
                     code={`e = Basis([Tensor([1, 0]), Tensor([0, 1])])
 e[2]    # Integer index — returns the second basis element`}

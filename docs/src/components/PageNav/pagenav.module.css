@@ -1,6 +1,6 @@
 .pagenav {
     height: 54px;
-    margin: 30px 60px;
+    margin: 30px var(--page-pad);
     padding-top: 30px;
     border-top: 1px solid var(--border);
 }
